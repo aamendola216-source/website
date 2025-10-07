@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Wealth Multiplier — Trip Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"/></head><body>
+<header class="wrap"><a class="brand" href="../index.html">💼 Trip Finance</a></header>
+<section class="wrap hero"><h1 class="title">Wealth Multiplier</h1><p class="lead">Estimate the future value of $1 invested annually at a given return.</p></section>
+<section class="wrap card">
+  <form id="wm-form">
+    <label>Age <input type="number" id="age" min="10" max="80" value="25"></label>
+    <label>Annual Return (%) <input type="number" id="ret" min="1" max="15" value="9"></label>
+    <label>Years to Invest <input type="number" id="yrs" min="1" max="60" value="30"></label>
+    <button class="btn primary" type="button" onclick="calc()">Calculate</button>
+  </form>
+  <p class="small" id="out"></p>
+</section>
+<script>
+function calc(){{
+  const age=+document.getElementById('age').value||0;
+  const ret=(+document.getElementById('ret').value||0)/100;
+  const yrs=+document.getElementById('yrs').value||0;
+  const fv = Math.pow(1+ret, yrs);
+  document.getElementById('out').textContent = `A dollar invested annually for ${yrs} years at ${(ret*100).toFixed(1)}% grows ~x${fv.toFixed(2)}.`;
+}}
+</script>
+</body></html>

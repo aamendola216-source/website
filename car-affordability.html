@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Car Affordability (20/3/8) — Trip Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"/></head><body>
+<header class="wrap"><a class="brand" href="../index.html">💼 Trip Finance</a></header>
+<section class="wrap hero"><h1 class="title">Car Affordability (20/3/8)</h1><p class="lead">Down payment 20%, loan 3 years, payment ≤ 8% of gross pay.</p></section>
+<section class="wrap card">
+  <form id="car-form">
+    <label>Annual Income ($) <input type="number" id="inc" value="120000"></label>
+    <label>Interest Rate (%) <input type="number" id="apr" value="6"></label>
+    <button class="btn primary" type="button" onclick="calc()">Calculate</button>
+  </form>
+  <div class="small" id="out"></div>
+</section>
+<script>
+function calc(){{
+  const inc=+document.getElementById('inc').value||0;
+  const apr=(+document.getElementById('apr').value||0)/100;
+  const monthly = inc/12*0.08;
+  const n=36; const r=apr/12;
+  // Loan payment formula: P = L * r / (1-(1+r)^-n)  => loan L for payment P
+  const L = monthly * (1 - Math.pow(1+r, -n)) / r;
+  const price = L / 0.8; // 20% down
+  document.getElementById('out').textContent = `Max car price ≈ $${price.toFixed(0)} with $${(price*0.2).toFixed(0)} down and $${monthly.toFixed(0)}/mo.`;
+}}
+</script>
+</body></html>
